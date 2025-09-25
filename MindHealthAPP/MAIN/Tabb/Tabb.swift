@@ -52,7 +52,11 @@ struct MainView: View {
 
             switch selectedTab {
             case .focus:
-                FocusView()
+                if #available(iOS 15.0, *) {
+                    FocusView()
+                } else {
+                    // Fallback on earlier versions
+                }
             case .reset:
                 ResetView()
             case .log:

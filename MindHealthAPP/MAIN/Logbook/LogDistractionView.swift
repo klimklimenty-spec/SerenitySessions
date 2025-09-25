@@ -22,18 +22,22 @@ struct LogDistractionView: View {
             VStack {
                 HeaderView(title: "Log a Distraction") { isPresented = false }
                 
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 24) {
-                        TitledTextEditor(title: "What distracted you?*", text: $viewModel.description, placeholder: "Describe what pulled your attention away...")
-                        TitledTextEditor(title: "How did you feel?", text: $viewModel.feeling, placeholder: "What emotions came up?")
-                        TitledTextEditor(title: "What can you do next time?", text: $viewModel.strategy, placeholder: "Ideas to handle this better in the future...")
-                        
-                        Text("Common distractions:").font(.headline)
-                        TagCloudView(selectedType: $viewModel.selectedType)
+                if #available(iOS 16.0, *) {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 24) {
+                            TitledTextEditor(title: "What distracted you?*", text: $viewModel.description, placeholder: "Describe what pulled your attention away...")
+                            TitledTextEditor(title: "How did you feel?", text: $viewModel.feeling, placeholder: "What emotions came up?")
+                            TitledTextEditor(title: "What can you do next time?", text: $viewModel.strategy, placeholder: "Ideas to handle this better in the future...")
+                            
+                            Text("Common distractions:").font(.headline)
+                            TagCloudView(selectedType: $viewModel.selectedType)
+                        }
+                        .padding(.bottom, 50)
                     }
-                    .padding(.bottom, 50)
+                    .scrollIndicators(.hidden)
+                } else {
+                    // Fallback on earlier versions
                 }
-                .scrollIndicators(.hidden)
                 
                 Button("Save Log") {
                     viewModel.saveLog()
@@ -59,16 +63,20 @@ private struct TitledTextEditor: View {
     var body: some View {
         VStack(alignment: .leading) {
             Text(title).font(.headline)
-            TextEditor(text: $text)
-                .scrollContentBackground(.hidden)
-                .padding(8)
-                .frame(minHeight: 80)
-                .background(Color.white.opacity(0.1))
-                .cornerRadius(15)
-                .overlay(
-                    text.isEmpty ? Text(placeholder).foregroundColor(.textSecondary).padding(16).allowsHitTesting(false) : nil,
-                    alignment: .topLeading
-                )
+            if #available(iOS 16.0, *) {
+                TextEditor(text: $text)
+                    .scrollContentBackground(.hidden)
+                    .padding(8)
+                    .frame(minHeight: 80)
+                    .background(Color.white.opacity(0.1))
+                    .cornerRadius(15)
+                    .overlay(
+                        text.isEmpty ? Text(placeholder).foregroundColor(.textSecondary).padding(16).allowsHitTesting(false) : nil,
+                        alignment: .topLeading
+                    )
+            } else {
+                // Fallback on earlier versions
+            }
         }
     }
 }

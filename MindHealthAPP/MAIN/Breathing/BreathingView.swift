@@ -15,7 +15,7 @@ import SwiftUI
 struct BreathingView: View {
     
     @StateObject private var viewModel = BreathingViewModel()
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.presentationMode) var presentationMode
    // @Binding var isPresented: Bool // Для закрытия окна
     
     var body: some View {
@@ -25,7 +25,7 @@ struct BreathingView: View {
             VStack {
                 HeaderView {
                     viewModel.resetExercise()
-                    dismiss()
+                    presentationMode.wrappedValue.dismiss()
                    // isPresented = false
                 }
                 
@@ -76,17 +76,25 @@ private struct HeaderView: View {
     
     var body: some View {
         HStack {
-            Text("Mindful Breathing")
-                .font(.title).bold()
-                .foregroundStyle(.white)
+            if #available(iOS 16.0, *) {
+                Text("Mindful Breathing")
+                    .font(.title).bold()
+                    .foregroundStyle(.white)
+            } else {
+                // Fallback on earlier versions
+            }
             Spacer()
             Button(action: closeAction) {
-                Image(systemName: "xmark")
-                    .font(.title3)
-                    .padding(8)
-                    .background(Color.white.opacity(0.1))
-                    .clipShape(Circle())
-                    .foregroundStyle(.white)
+                if #available(iOS 15.0, *) {
+                    Image(systemName: "xmark")
+                        .font(.title3)
+                        .padding(8)
+                        .background(Color.white.opacity(0.1))
+                        .clipShape(Circle())
+                        .foregroundStyle(.white)
+                } else {
+                    // Fallback on earlier versions
+                }
             }
         }
         .foregroundColor(.white)
@@ -107,9 +115,13 @@ private struct BreathingCircleView: View {
                 Circle().stroke(Color.themeAccent.opacity(0.3), lineWidth: 15)
                     .frame(width: 210, height: 210)
                 
-                Text(phaseTitle)
-                    .font(.largeTitle).bold()
-                    .foregroundStyle(.white)
+                if #available(iOS 16.0, *) {
+                    Text(phaseTitle)
+                        .font(.largeTitle).bold()
+                        .foregroundStyle(.white)
+                } else {
+                    // Fallback on earlier versions
+                }
             }
             .scaleEffect(scale)
             .animation(.easeInOut(duration: animationDuration), value: scale)
@@ -129,10 +141,14 @@ private struct InstructionView: View {
                 .font(.title).bold()
                 .foregroundColor(.themeAccent)
             
-            Text("\(timeRemaining)")
-                .font(.system(size: 70, weight: .bold))
-                .contentTransition(.numericText()) // Плавная смена цифр
-                .foregroundStyle(.white)
+            if #available(iOS 16.0, *) {
+                Text("\(timeRemaining)")
+                    .font(.system(size: 70, weight: .bold))
+                    .contentTransition(.numericText()) // Плавная смена цифр
+                    .foregroundStyle(.white)
+            } else {
+                // Fallback on earlier versions
+            }
             
             Text("seconds")
                 .font(.headline)

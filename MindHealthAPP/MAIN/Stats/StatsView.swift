@@ -19,53 +19,61 @@ struct StatsView: View {
     ]
     
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                Text("Progress & Settings")
-                    .font(.largeTitle).bold()
-                    .foregroundColor(.white)
-                
-                // --- Секция "Your Progress" ---
-                SectionHeader(icon: "chart.line.uptrend.xyaxis", title: "Your Progress")
-                LazyVGrid(columns: progressColumns, spacing: 16) {
-                    ProgressStatCard(title: "Total Focus Time", value: "\(viewModel.stats.totalFocusMinutes)", unit: "minutes")
-                    ProgressStatCard(title: "Sessions Completed", value: "\(viewModel.stats.sessionsCompleted)", unit: "total")
-                    ProgressStatCard(title: "Completed Successfully", value: "\(viewModel.stats.sessionsCompletedSuccessfully)", unit: "sessions")
-                    ProgressStatCard(title: "Current Streak", value: "\(viewModel.stats.currentStreak)", unit: "days")
-                    ProgressStatCard(title: "Best Streak", value: "\(viewModel.stats.bestStreak)", unit: "days")
-                    ProgressStatCard(title: "Distractions Logged", value: "\(viewModel.stats.distractionsLogged)", unit: "total")
-                    ProgressStatCard(title: "Quick Resets Used", value: "\(viewModel.stats.quickResetsUsed)", unit: "total")
-                        .gridCellColumns(progressColumns.count) // Растягиваем на всю ширину
-                }
-                
-                // --- Секция "Settings" ---
-                SectionHeader(icon: "gearshape.fill", title: "Settings")
-                VStack(spacing: 0) {
-                    SettingsRow(icon: "star.fill", title: "Rate This App", action: viewModel.rateApp)
-                    Divider().background(Color.white.opacity(0.1))
-                    SettingsRow(icon: "square.and.arrow.up.fill", title: "Share This App") {
-                        shareApp()
+        if #available(iOS 16.0, *) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    Text("Progress & Settings")
+                        .font(.largeTitle).bold()
+                        .foregroundColor(.white)
+                    
+                    // --- Секция "Your Progress" ---
+                    SectionHeader(icon: "chart.line.uptrend.xyaxis", title: "Your Progress")
+                    LazyVGrid(columns: progressColumns, spacing: 16) {
+                        ProgressStatCard(title: "Total Focus Time", value: "\(viewModel.stats.totalFocusMinutes)", unit: "minutes")
+                        ProgressStatCard(title: "Sessions Completed", value: "\(viewModel.stats.sessionsCompleted)", unit: "total")
+                        ProgressStatCard(title: "Completed Successfully", value: "\(viewModel.stats.sessionsCompletedSuccessfully)", unit: "sessions")
+                        ProgressStatCard(title: "Current Streak", value: "\(viewModel.stats.currentStreak)", unit: "days")
+                        ProgressStatCard(title: "Best Streak", value: "\(viewModel.stats.bestStreak)", unit: "days")
+                        ProgressStatCard(title: "Distractions Logged", value: "\(viewModel.stats.distractionsLogged)", unit: "total")
+                        if #available(iOS 16.0, *) {
+                            ProgressStatCard(title: "Quick Resets Used", value: "\(viewModel.stats.quickResetsUsed)", unit: "total")
+                                .gridCellColumns(progressColumns.count)
+                        } else {
+                            // Fallback on earlier versions
+                        } // Растягиваем на всю ширину
                     }
-                    Divider().background(Color.white.opacity(0.1))
-                    SettingsRow(icon: "trash.fill", title: "Reset Progress", isDestructive: true) {
-                        isShowingResetAlert = true
+                    
+                    // --- Секция "Settings" ---
+                    SectionHeader(icon: "gearshape.fill", title: "Settings")
+                    VStack(spacing: 0) {
+                        SettingsRow(icon: "star.fill", title: "Rate This App", action: viewModel.rateApp)
+                        Divider().background(Color.white.opacity(0.1))
+                        SettingsRow(icon: "square.and.arrow.up.fill", title: "Share This App") {
+                            shareApp()
+                        }
+                        Divider().background(Color.white.opacity(0.1))
+                        SettingsRow(icon: "trash.fill", title: "Reset Progress", isDestructive: true) {
+                            isShowingResetAlert = true
+                        }
                     }
+                    .background(Color.white.opacity(0.1))
+                    .cornerRadius(20)
+                    
                 }
-                .background(Color.white.opacity(0.1))
-                .cornerRadius(20)
-                
+                .padding()
+                .padding(.bottom, 150)
             }
-            .padding()
-            .padding(.bottom, 150)
-        }
-        .scrollIndicators(.hidden)
-        .background(Color.themeBackground.ignoresSafeArea())
-        .onAppear(perform: viewModel.refreshStats)
-        .alert("Are you sure?", isPresented: $isShowingResetAlert) {
-            Button("Cancel", role: .cancel) { }
-            Button("Reset", role: .destructive, action: viewModel.resetProgress)
-        } message: {
-            Text("This will permanently delete all your sessions, distractions and progress. This action cannot be undone.")
+            .scrollIndicators(.hidden)
+            .background(Color.themeBackground.ignoresSafeArea())
+            .onAppear(perform: viewModel.refreshStats)
+            .alert("Are you sure?", isPresented: $isShowingResetAlert) {
+                Button("Cancel", role: .cancel) { }
+                Button("Reset", role: .destructive, action: viewModel.resetProgress)
+            } message: {
+                Text("This will permanently delete all your sessions, distractions and progress. This action cannot be undone.")
+            }
+        } else {
+            // Fallback on earlier versions
         }
     }
     
@@ -94,9 +102,13 @@ private struct SectionHeader: View {
     let title: String
     
     var body: some View {
-        Label(title, systemImage: icon)
-            .font(.title2).bold()
-            .foregroundColor(.white)
+        if #available(iOS 16.0, *) {
+            Label(title, systemImage: icon)
+                .font(.title2).bold()
+                .foregroundColor(.white)
+        } else {
+            // Fallback on earlier versions
+        }
     }
 }
 

@@ -90,16 +90,20 @@ private struct TitledTextEditor: View {
     var body: some View {
         VStack(alignment: .leading) {
             Text(title).font(.headline)
-            TextEditor(text: $text)
-                .scrollContentBackground(.hidden)
-                .padding(8)
-                .frame(minHeight: 100)
-                .background(Color.white.opacity(0.1))
-                .cornerRadius(15)
-                .overlay(
-                    text.isEmpty ? Text(placeholder).foregroundColor(.textSecondary).padding(16).allowsHitTesting(false) : nil,
-                    alignment: .topLeading
-                )
+            if #available(iOS 16.0, *) {
+                TextEditor(text: $text)
+                    .scrollContentBackground(.hidden)
+                    .padding(8)
+                    .frame(minHeight: 100)
+                    .background(Color.white.opacity(0.1))
+                    .cornerRadius(15)
+                    .overlay(
+                        text.isEmpty ? Text(placeholder).foregroundColor(.textSecondary).padding(16).allowsHitTesting(false) : nil,
+                        alignment: .topLeading
+                    )
+            } else {
+                // Fallback on earlier versions
+            }
         }
     }
 }

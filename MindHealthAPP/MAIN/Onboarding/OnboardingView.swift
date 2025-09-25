@@ -26,7 +26,7 @@ struct OnboardingView: View {
     // Этот @AppStorage флаг автоматически сохраняется в UserDefaults
     // и решает, показывать ли онбординг.
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.presentationMode) var presentationMode
     
     @State private var currentPageIndex = 0
     
@@ -72,7 +72,7 @@ struct OnboardingView: View {
                             currentPageIndex += 1
                         }
                     } else {
-                        dismiss()
+                        presentationMode.wrappedValue.dismiss()
                     }
                 }
             }
@@ -98,17 +98,21 @@ private struct OnboardingPageView: View {
                 .font(.largeTitle).bold()
                 .multilineTextAlignment(.center)
             Spacer()
-            ScrollView {
-                Text(page.description)
-                    .font(.title3)
-                    .foregroundColor(.textSecondary)
-                    .multilineTextAlignment(.center)
-                
-                if page.isDisclaimer {
-                    DisclaimerLinksView()
+            if #available(iOS 16.0, *) {
+                ScrollView {
+                    Text(page.description)
+                        .font(.title3)
+                        .foregroundColor(.textSecondary)
+                        .multilineTextAlignment(.center)
+                    
+                    if page.isDisclaimer {
+                        DisclaimerLinksView()
+                    }
                 }
+                .scrollIndicators(.hidden)
+            } else {
+                // Fallback on earlier versions
             }
-            .scrollIndicators(.hidden)
             
            
             
@@ -121,17 +125,21 @@ private struct OnboardingPageView: View {
 
 private struct DisclaimerLinksView: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Spacer()
-            
-            Link("World Health Organization (WHO) on Mental Health", destination: URL(string: "https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response")!)
-            Link("U.S. CDC on Coping with Stress", destination: URL(string: "https://www.cdc.gov/mentalhealth/stress-coping/cope-with-stress/index.html")!)
-            Link("U.K. NHS - 5 steps to mental wellbeing", destination: URL(string: "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/")!)
+        if #available(iOS 15.0, *) {
+            VStack(alignment: .leading, spacing: 12) {
+                Spacer()
+                
+                Link("World Health Organization (WHO) on Mental Health", destination: URL(string: "https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response")!)
+                Link("U.S. CDC on Coping with Stress", destination: URL(string: "https://www.cdc.gov/mentalhealth/stress-coping/cope-with-stress/index.html")!)
+                Link("U.K. NHS - 5 steps to mental wellbeing", destination: URL(string: "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/")!)
+            }
+            .foregroundStyle(.red)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .tint(.themeAccent)
+            .font(.footnote)
+        } else {
+            // Fallback on earlier versions
         }
-        .foregroundStyle(.red)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .tint(.themeAccent)
-        .font(.footnote)
     }
 }
 
@@ -164,3 +172,5 @@ private struct OnboardingButton: View {
         .padding(.top, 30)
     }
 }
+
+

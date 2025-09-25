@@ -11,14 +11,14 @@ import SwiftUI
 struct BodyScanView: View {
     
     @StateObject private var viewModel = BodyScanViewModel()
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.presentationMode) var presentationMode
     
     var body: some View {
         ZStack {
             Color.themeBackground.ignoresSafeArea()
             
             VStack(spacing: 24) {
-                HeaderView { dismiss() }
+                HeaderView { presentationMode.wrappedValue.dismiss() }
                 
                 // Изображение тела
                 BodyImageView(highlightedPartIndex: viewModel.currentStepIndex)
@@ -42,7 +42,7 @@ struct BodyScanView: View {
                     isLastStep: viewModel.isLastStep,
                     onPrevious: viewModel.goToPreviousStep,
                     onNext: viewModel.goToNextStep,
-                    onDone: { dismiss() }
+                    onDone: { presentationMode.wrappedValue.dismiss() }
                 )
             }
             .padding()

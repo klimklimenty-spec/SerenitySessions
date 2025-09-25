@@ -9,7 +9,7 @@
 import SwiftUI
 
 struct SessionDetailView: View {
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.presentationMode) var presentationMode
     let session: FocusSession
     let onDelete: () -> Void
     
@@ -17,20 +17,24 @@ struct SessionDetailView: View {
         ZStack {
             Color.themeBackground.ignoresSafeArea()
             VStack {
-                HeaderView(title: "Details") { dismiss() }
+                HeaderView(title: "Details") { presentationMode.wrappedValue.dismiss() }
                 
-                ScrollView {
-                    VStack(spacing: 24) {
-                        DetailHeaderCard(session: session)
-                        StatCards(distractions: session.distractionCount, focusScore: session.focusScore)
-                        NotesCard(notes: session.notes)
-                        DeleteButton(onDelete: {
-                            onDelete()
-                            dismiss()
-                        })
+                if #available(iOS 16.0, *) {
+                    ScrollView {
+                        VStack(spacing: 24) {
+                            DetailHeaderCard(session: session)
+                            StatCards(distractions: session.distractionCount, focusScore: session.focusScore)
+                            NotesCard(notes: session.notes)
+                            DeleteButton(onDelete: {
+                                onDelete()
+                                presentationMode.wrappedValue.dismiss()
+                            })
+                        }
                     }
+                    .scrollIndicators(.hidden)
+                } else {
+                    // Fallback on earlier versions
                 }
-                .scrollIndicators(.hidden)
             }
             .foregroundColor(.white)
             .padding()
@@ -48,7 +52,11 @@ private struct DetailHeaderCard: View {
                 .font(.title).padding().background(Color.white.opacity(0.1)).clipShape(Circle())
             VStack(alignment: .leading) {
                 Text("Focus Session").font(.headline)
-                Text(session.date.formatted(date: .abbreviated, time: .shortened)).foregroundColor(.textSecondary)
+                if #available(iOS 15.0, *) {
+                    Text(session.date.formatted(date: .abbreviated, time: .shortened)).foregroundColor(.textSecondary)
+                } else {
+                    // Fallback on earlier versions
+                }
             }
             
             StatusPill(status: session.status.rawValue, color: session.status.color)
@@ -110,13 +118,17 @@ private struct DeleteButton: View {
     let onDelete: () -> Void
     
     var body: some View {
-        Button(role: .destructive, action: onDelete) {
-            Label("Delete", systemImage: "trash.fill")
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(Color.red.opacity(0.2))
-                .cornerRadius(15)
+        if #available(iOS 15.0, *) {
+            Button(role: .destructive, action: onDelete) {
+                Label("Delete", systemImage: "trash.fill")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.red.opacity(0.2))
+                    .cornerRadius(15)
+            }
+        } else {
+            // Fallback on earlier versions
         }
     }
 }

@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		04B61AAC2E854EB900CE51EB /* OneSignalExtension in Frameworks */ = {isa = PBXBuildFile; productRef = 04B61AAB2E854EB900CE51EB /* OneSignalExtension */; };
+		04B61AAE2E854EB900CE51EB /* OneSignalFramework in Frameworks */ = {isa = PBXBuildFile; productRef = 04B61AAD2E854EB900CE51EB /* OneSignalFramework */; };
+		04B61ABA2E854EC500CE51EB /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 04B61AB32E854EC500CE51EB /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		04B61AC12E854EE400CE51EB /* Nggsdf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B61AC02E854EE300CE51EB /* Nggsdf.swift */; };
+		04B61AC32E854EED00CE51EB /* Tyydstf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B61AC22E854EEC00CE51EB /* Tyydstf.swift */; };
+		04B61AC52E854EF400CE51EB /* Hyhsdjkf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B61AC42E854EF300CE51EB /* Hyhsdjkf.swift */; };
+		04B61AC72E854EFD00CE51EB /* Jkksdf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B61AC62E854EFC00CE51EB /* Jkksdf.swift */; };
 		640168AA2E313D3F00802E52 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 640168A02E313D3F00802E52 /* AppDelegate.swift */; };
 		640168AB2E313D3F00802E52 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 640168A72E313D3F00802E52 /* SceneDelegate.swift */; };
 		640168AC2E313D3F00802E52 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 640168A82E313D3F00802E52 /* ViewController.swift */; };
@@ -38,7 +45,37 @@
 		640168EF2E37D93B00802E52 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 640168EE2E37D93B00802E52 /* OnboardingView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		04B61AB82E854EC500CE51EB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 640168802E313D3000802E52 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 04B61AB22E854EC500CE51EB;
+			remoteInfo = OneSignalNotificationServiceExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		04B61ABF2E854EC500CE51EB /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				04B61ABA2E854EC500CE51EB /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		04B61AB32E854EC500CE51EB /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		04B61AC02E854EE300CE51EB /* Nggsdf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Nggsdf.swift; sourceTree = "<group>"; };
+		04B61AC22E854EEC00CE51EB /* Tyydstf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tyydstf.swift; sourceTree = "<group>"; };
+		04B61AC42E854EF300CE51EB /* Hyhsdjkf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hyhsdjkf.swift; sourceTree = "<group>"; };
+		04B61AC62E854EFC00CE51EB /* Jkksdf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Jkksdf.swift; sourceTree = "<group>"; };
+		04B61AC82E854F4300CE51EB /* MindHealthAPP.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MindHealthAPP.entitlements; sourceTree = "<group>"; };
 		640168882E313D3000802E52 /* MindHealthAPP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MindHealthAPP.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		640168A02E313D3F00802E52 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		640168A12E313D3F00802E52 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -72,11 +109,41 @@
 		640168EE2E37D93B00802E52 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		04B61ABB2E854EC500CE51EB /* Exceptions for "OneSignalNotificationServiceExtension" folder in "OneSignalNotificationServiceExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 04B61AB22E854EC500CE51EB /* OneSignalNotificationServiceExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		04B61AB42E854EC500CE51EB /* OneSignalNotificationServiceExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				04B61ABB2E854EC500CE51EB /* Exceptions for "OneSignalNotificationServiceExtension" folder in "OneSignalNotificationServiceExtension" target */,
+			);
+			path = OneSignalNotificationServiceExtension;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
+		04B61AB02E854EC500CE51EB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		640168852E313D3000802E52 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				04B61AAE2E854EB900CE51EB /* OneSignalFramework in Frameworks */,
+				04B61AAC2E854EB900CE51EB /* OneSignalExtension in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -87,6 +154,7 @@
 			isa = PBXGroup;
 			children = (
 				640168A92E313D3F00802E52 /* MindHealthAPP */,
+				04B61AB42E854EC500CE51EB /* OneSignalNotificationServiceExtension */,
 				640168892E313D3000802E52 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -95,6 +163,7 @@
 			isa = PBXGroup;
 			children = (
 				640168882E313D3000802E52 /* MindHealthAPP.app */,
+				04B61AB32E854EC500CE51EB /* OneSignalNotificationServiceExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -102,6 +171,7 @@
 		640168A92E313D3F00802E52 /* MindHealthAPP */ = {
 			isa = PBXGroup;
 			children = (
+				04B61AC82E854F4300CE51EB /* MindHealthAPP.entitlements */,
 				640168B22E313D4800802E52 /* MAIN */,
 				640168B12E313D4400802E52 /* APP */,
 				640168A12E313D3F00802E52 /* Assets.xcassets */,
@@ -150,6 +220,10 @@
 		640168B42E313E9200802E52 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				04B61AC62E854EFC00CE51EB /* Jkksdf.swift */,
+				04B61AC42E854EF300CE51EB /* Hyhsdjkf.swift */,
+				04B61AC22E854EEC00CE51EB /* Tyydstf.swift */,
+				04B61AC02E854EE300CE51EB /* Nggsdf.swift */,
 				640168B52E313E9F00802E52 /* Color + Extension.swift */,
 				640168B92E31401800802E52 /* FocusModels.swift */,
 				640168CF2E364ADE00802E52 /* StorageService.swift */,
@@ -235,6 +309,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		04B61AB22E854EC500CE51EB /* OneSignalNotificationServiceExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04B61ABC2E854EC500CE51EB /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */;
+			buildPhases = (
+				04B61AAF2E854EC500CE51EB /* Sources */,
+				04B61AB02E854EC500CE51EB /* Frameworks */,
+				04B61AB12E854EC500CE51EB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				04B61AB42E854EC500CE51EB /* OneSignalNotificationServiceExtension */,
+			);
+			name = OneSignalNotificationServiceExtension;
+			packageProductDependencies = (
+			);
+			productName = OneSignalNotificationServiceExtension;
+			productReference = 04B61AB32E854EC500CE51EB /* OneSignalNotificationServiceExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		640168872E313D3000802E52 /* MindHealthAPP */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6401689B2E313D3100802E52 /* Build configuration list for PBXNativeTarget "MindHealthAPP" */;
@@ -242,13 +338,17 @@
 				640168842E313D3000802E52 /* Sources */,
 				640168852E313D3000802E52 /* Frameworks */,
 				640168862E313D3000802E52 /* Resources */,
+				04B61ABF2E854EC500CE51EB /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				04B61AB92E854EC500CE51EB /* PBXTargetDependency */,
 			);
 			name = MindHealthAPP;
 			packageProductDependencies = (
+				04B61AAB2E854EB900CE51EB /* OneSignalExtension */,
+				04B61AAD2E854EB900CE51EB /* OneSignalFramework */,
 			);
 			productName = MindHealthAPP;
 			productReference = 640168882E313D3000802E52 /* MindHealthAPP.app */;
@@ -261,9 +361,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1630;
+				LastSwiftUpdateCheck = 2600;
 				LastUpgradeCheck = 1630;
 				TargetAttributes = {
+					04B61AB22E854EC500CE51EB = {
+						CreatedOnToolsVersion = 26.0;
+					};
 					640168872E313D3000802E52 = {
 						CreatedOnToolsVersion = 16.3;
 					};
@@ -278,17 +381,28 @@
 			);
 			mainGroup = 6401687F2E313D3000802E52;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				04B61AAA2E854EB900CE51EB /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 640168892E313D3000802E52 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				640168872E313D3000802E52 /* MindHealthAPP */,
+				04B61AB22E854EC500CE51EB /* OneSignalNotificationServiceExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		04B61AB12E854EC500CE51EB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		640168862E313D3000802E52 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -302,6 +416,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		04B61AAF2E854EC500CE51EB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		640168842E313D3000802E52 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -309,6 +430,7 @@
 				640168DA2E364C9C00802E52 /* BodyScanView.swift in Sources */,
 				640168BD2E31402E00802E52 /* FocusViewModel.swift in Sources */,
 				640168DD2E37B7CF00802E52 /* LogbookViewModel.swift in Sources */,
+				04B61AC72E854EFD00CE51EB /* Jkksdf.swift in Sources */,
 				640168D82E364C8E00802E52 /* BodyScanViewModel.swift in Sources */,
 				640168E32E37B7F300802E52 /* SessionDetailView.swift in Sources */,
 				640168D52E364AFE00802E52 /* ReflectionView.swift in Sources */,
@@ -319,13 +441,16 @@
 				640168EA2E37BC3400802E52 /* StatsViewModel.swift in Sources */,
 				640168EF2E37D93B00802E52 /* OnboardingView.swift in Sources */,
 				640168E12E37B7E600802E52 /* LogbookView.swift in Sources */,
+				04B61AC12E854EE400CE51EB /* Nggsdf.swift in Sources */,
 				640168AA2E313D3F00802E52 /* AppDelegate.swift in Sources */,
 				640168E72E37BA7300802E52 /* SessionSummaryView.swift in Sources */,
 				640168CE2E36474600802E52 /* BreathingView.swift in Sources */,
 				640168B62E313E9F00802E52 /* Color + Extension.swift in Sources */,
 				640168EC2E37BC4000802E52 /* StatsView.swift in Sources */,
 				640168D02E364ADE00802E52 /* StorageService.swift in Sources */,
+				04B61AC52E854EF400CE51EB /* Hyhsdjkf.swift in Sources */,
 				640168C72E36442A00802E52 /* ResetViewModel.swift in Sources */,
+				04B61AC32E854EED00CE51EB /* Tyydstf.swift in Sources */,
 				640168AB2E313D3F00802E52 /* SceneDelegate.swift in Sources */,
 				640168BF2E31403900802E52 /* FocusView.swift in Sources */,
 				640168B82E313EB800802E52 /* Tabb.swift in Sources */,
@@ -336,6 +461,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		04B61AB92E854EC500CE51EB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 04B61AB22E854EC500CE51EB /* OneSignalNotificationServiceExtension */;
+			targetProxy = 04B61AB82E854EC500CE51EB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		640168A42E313D3F00802E52 /* LaunchScreen.storyboard */ = {
@@ -357,30 +490,91 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		04B61ABD2E854EC500CE51EB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OneSignalNotificationServiceExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OneSignalNotificationServiceExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MindHealthAPP.OneSignalNotificationServiceExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		04B61ABE2E854EC500CE51EB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OneSignalNotificationServiceExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OneSignalNotificationServiceExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MindHealthAPP.OneSignalNotificationServiceExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		6401689C2E313D3100802E52 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = MindHealthAPP/MindHealthAPP.entitlements;
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MindHealthAPP/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Serenity Sessions";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Додаток може використовувати камеру для сканування QR-кодів парфумів та додавання фотографій до нотаток.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Додаток може отримати доступ до вашої фотобібліотеки для додавання зображень до особистих нотаток про парфуми.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
-				IPHONEOS_DEPLOYMENT_TARGET = 16;
+				IPHONEOS_DEPLOYMENT_TARGET = 14;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.MindHealthAPP;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -396,25 +590,30 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = MindHealthAPP/MindHealthAPP.entitlements;
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MindHealthAPP/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Serenity Sessions";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Додаток може використовувати камеру для сканування QR-кодів парфумів та додавання фотографій до нотаток.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Додаток може отримати доступ до вашої фотобібліотеки для додавання зображень до особистих нотаток про парфуми.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
-				IPHONEOS_DEPLOYMENT_TARGET = 16;
+				IPHONEOS_DEPLOYMENT_TARGET = 14;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.MindHealthAPP;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -547,6 +746,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		04B61ABC2E854EC500CE51EB /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				04B61ABD2E854EC500CE51EB /* Debug */,
+				04B61ABE2E854EC500CE51EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		640168832E313D3000802E52 /* Build configuration list for PBXProject "MindHealthAPP" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -566,6 +774,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		04B61AAA2E854EB900CE51EB /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/OneSignal/OneSignal-XCFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.2.14;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		04B61AAB2E854EB900CE51EB /* OneSignalExtension */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 04B61AAA2E854EB900CE51EB /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */;
+			productName = OneSignalExtension;
+		};
+		04B61AAD2E854EB900CE51EB /* OneSignalFramework */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 04B61AAA2E854EB900CE51EB /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */;
+			productName = OneSignalFramework;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 640168802E313D3000802E52 /* Project object */;
 }

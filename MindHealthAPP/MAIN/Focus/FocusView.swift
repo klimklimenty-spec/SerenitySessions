@@ -8,6 +8,7 @@
 // MARK: - FocusView.swift
 import SwiftUI
 
+@available(iOS 15.0, *)
 struct FocusView: View {
     
     @StateObject private var viewModel = FocusViewModel()
@@ -150,18 +151,26 @@ private struct LogDistractionButton: View {
             HStack {
                 Spacer()
                 Button(action: action) {
-                    Capsule()
-                        .frame(width: 80, height: 50)
-                        .foregroundStyle(.white.opacity(0.15))
-                        .overlay {
-                            VStack {
-                                Text("Log")
-                                Text("Distraction")
+                    if #available(iOS 15.0, *) {
+                        Capsule()
+                            .frame(width: 80, height: 50)
+                            .foregroundStyle(.white.opacity(0.15))
+                            .overlay {
+                                if #available(iOS 16.0, *) {
+                                    VStack {
+                                        Text("Log")
+                                        Text("Distraction")
+                                    }
+                                    .foregroundStyle(.white)
+                                    .font(.system(size: 10))
+                                    .bold()
+                                } else {
+                                    // Fallback on earlier versions
+                                }
                             }
-                            .foregroundStyle(.white)
-                            .font(.system(size: 10))
-                            .bold()
-                        }
+                    } else {
+                        // Fallback on earlier versions
+                    }
                 }
                 .padding()
             }
@@ -173,6 +182,7 @@ private struct LogDistractionButton: View {
 // ----------------------------
 
 
+@available(iOS 15.0, *)
 private struct TimerCircleView: View {
     let progress: Double
     let timeString: String
@@ -212,11 +222,15 @@ private struct TimerCircleView: View {
                         .foregroundColor(.white)
                 }
                 
-                Text(phase)
-                    .font(.title3)
-                    .foregroundColor(.textSecondary)
-                    .textCase(.uppercase)
-                    .kerning(2.0)
+                if #available(iOS 16.0, *) {
+                    Text(phase)
+                        .font(.title3)
+                        .foregroundColor(.textSecondary)
+                        .textCase(.uppercase)
+                        .kerning(2.0)
+                } else {
+                    // Fallback on earlier versions
+                }
             }
         }
         .frame(width: 300, height: 300)
@@ -261,6 +275,10 @@ private struct ActionButtonsView: View {
 #Preview {
     ZStack {
         Color.themeBackground.ignoresSafeArea()
-        FocusView()
+        if #available(iOS 15.0, *) {
+            FocusView()
+        } else {
+            // Fallback on earlier versions
+        }
     }
 }

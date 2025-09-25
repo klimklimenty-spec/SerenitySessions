@@ -15,31 +15,35 @@ import SwiftUI
 struct ReflectionView: View {
     
     @StateObject private var viewModel = ReflectionViewModel()
-    @Environment(\.dismiss) var dismiss
+    @Environment(\.presentationMode) var presentationMode
     
     var body: some View {
         ZStack {
             Color.themeBackground.ignoresSafeArea()
             
             VStack(spacing: 24) {
-                HeaderView { dismiss()}
+                HeaderView { presentationMode.wrappedValue.dismiss()}
                 
                 if let question = viewModel.currentQuestion {
-                    QuestionContentView(
-                        question: question,
-                        thoughtText: $viewModel.thoughtText,
-                        onNext: viewModel.nextQuestion,
-                        onDone: {
-                            viewModel.nextQuestion() // Сохраняем последний ответ
-                           // isPresented = false
-                        }
-                    )
-                    .transition(.asymmetric(
-                        insertion: .move(edge: .trailing).combined(with: .opacity),
-                        removal: .move(edge: .leading).combined(with: .opacity)
-                    ))
+                    if #available(iOS 15.0, *) {
+                        QuestionContentView(
+                            question: question,
+                            thoughtText: $viewModel.thoughtText,
+                            onNext: viewModel.nextQuestion,
+                            onDone: {
+                                viewModel.nextQuestion() // Сохраняем последний ответ
+                                // isPresented = false
+                            }
+                        )
+                        .transition(.asymmetric(
+                            insertion: .move(edge: .trailing).combined(with: .opacity),
+                            removal: .move(edge: .leading).combined(with: .opacity)
+                        ))
+                    } else {
+                        // Fallback on earlier versions
+                    }
                 } else if viewModel.allQuestionsAnsweredToday {
-                    CompletionView { dismiss() }
+                    CompletionView { presentationMode.wrappedValue.dismiss() }
                         .transition(.scale.combined(with: .opacity))
                 }
                 
@@ -73,6 +77,7 @@ private struct HeaderView: View {
     }
 }
 
+@available(iOS 15.0, *)
 private struct QuestionContentView: View {
     let question: String
     @Binding var thoughtText: String
@@ -102,14 +107,18 @@ private struct QuestionContentView: View {
             
             // Поле для ввода
             ZStack(alignment: .bottomTrailing) {
-                TextEditor(text: $thoughtText)
-                    .focused($isTextFieldFocused)
-                    .scrollContentBackground(.hidden) // Убирает фон в iOS 16+
-                    .padding()
-                    .background(Color.white.opacity(0.1))
-                    .cornerRadius(20)
-                    .frame(minHeight: 100, maxHeight: 200)
-                    .foregroundStyle(.white)
+                if #available(iOS 16.0, *) {
+                    TextEditor(text: $thoughtText)
+                        .focused($isTextFieldFocused)
+                        .scrollContentBackground(.hidden) // Убирает фон в iOS 16+
+                        .padding()
+                        .background(Color.white.opacity(0.1))
+                        .cornerRadius(20)
+                        .frame(minHeight: 100, maxHeight: 200)
+                        .foregroundStyle(.white)
+                } else {
+                    // Fallback on earlier versions
+                }
                 
                 if thoughtText.isEmpty {
                     VStack {
@@ -167,25 +176,29 @@ private struct CompletionView: View {
     let onDone: () -> Void
     
     var body: some View {
-        VStack(spacing: 24) {
-            Spacer()
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 60))
-                .foregroundColor(.green)
-            
-            Text("All done for today!")
-                .font(.title).bold()
-            
-            Text("You've completed all reflection questions. Come back tomorrow for more.")
-                .multilineTextAlignment(.center)
-                .foregroundColor(.textSecondary)
-            
-            Spacer()
-            
-            Button("Done", action: onDone)
-                .buttonStyle(PrimaryButtonStyle())
+        if #available(iOS 15.0, *) {
+            VStack(spacing: 24) {
+                Spacer()
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 60))
+                    .foregroundColor(.green)
+                
+                Text("All done for today!")
+                    .font(.title).bold()
+                
+                Text("You've completed all reflection questions. Come back tomorrow for more.")
+                    .multilineTextAlignment(.center)
+                    .foregroundColor(.textSecondary)
+                
+                Spacer()
+                
+                Button("Done", action: onDone)
+                    .buttonStyle(PrimaryButtonStyle())
+            }
+            .foregroundStyle(.white)
+        } else {
+            // Fallback on earlier versions
         }
-        .foregroundStyle(.white)
     }
 }
 

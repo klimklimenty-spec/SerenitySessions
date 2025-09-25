@@ -19,27 +19,31 @@ struct LogbookView: View {
     
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    Text("Logbook")
-                        .font(.largeTitle).bold()
-                        .foregroundColor(.white)
-                        .padding(.horizontal)
-                    
-                    SectionView(title: "Session History", items: viewModel.sessions) { session in
-                        SessionHistoryCell(session: session)
-                            .onTapGesture { selectedSession = session }
+            if #available(iOS 16.0, *) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 24) {
+                        Text("Logbook")
+                            .font(.largeTitle).bold()
+                            .foregroundColor(.white)
+                            .padding(.horizontal)
+                        
+                        SectionView(title: "Session History", items: viewModel.sessions) { session in
+                            SessionHistoryCell(session: session)
+                                .onTapGesture { selectedSession = session }
+                        }
+                        
+                        SectionView(title: "Distraction Log", items: viewModel.distractions) { distraction in
+                            DistractionLogCell(distraction: distraction)
+                        }
                     }
-                    
-                    SectionView(title: "Distraction Log", items: viewModel.distractions) { distraction in
-                        DistractionLogCell(distraction: distraction)
-                    }
+                    .padding(.vertical)
+                    .padding(.bottom, 150)
                 }
-                .padding(.vertical)
-                .padding(.bottom, 150)
+                .padding(.bottom, 70)
+                .scrollIndicators(.hidden)
+            } else {
+                // Fallback on earlier versions
             }
-            .padding(.bottom, 70)
-            .scrollIndicators(.hidden)
             VStack {
                 Spacer()
                 
@@ -95,13 +99,21 @@ private struct SessionHistoryCell: View {
     
     var body: some View {
         HStack {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(session.date.formatted(date: .abbreviated, time: .shortened))
-                Text("\(Int(session.duration / 60)) minutes")
-                    .font(.title3).bold()
-                Label(session.tag, systemImage: "tag.fill")
+            if #available(iOS 15.0, *) {
+                VStack(alignment: .leading, spacing: 8) {
+                    if #available(iOS 15.0, *) {
+                        Text(session.date.formatted(date: .abbreviated, time: .shortened))
+                    } else {
+                        // Fallback on earlier versions
+                    }
+                    Text("\(Int(session.duration / 60)) minutes")
+                        .font(.title3).bold()
+                    Label(session.tag, systemImage: "tag.fill")
+                }
+                .foregroundStyle(.white)
+            } else {
+                // Fallback on earlier versions
             }
-            .foregroundStyle(.white)
             Spacer()
             StatusPill(status: session.status.rawValue, color: session.status.color)
         }
@@ -113,20 +125,24 @@ private struct DistractionLogCell: View {
     let distraction: DistractionLog
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text(distraction.date.formatted(date: .abbreviated, time: .shortened))
-                Spacer()
-                StatusPill(status: distraction.type.rawValue, color: .gray)
+        if #available(iOS 15.0, *) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text(distraction.date.formatted(date: .abbreviated, time: .shortened))
+                    Spacer()
+                    StatusPill(status: distraction.type.rawValue, color: .gray)
+                }
+                Text(distraction.description)
+                    .lineLimit(2)
+                Label("During Focus Session", systemImage: "clock.fill")
+                    .font(.caption)
+                    .foregroundColor(.textSecondary)
             }
-            Text(distraction.description)
-                .lineLimit(2)
-            Label("During Focus Session", systemImage: "clock.fill")
-                .font(.caption)
-                .foregroundColor(.textSecondary)
+            .foregroundStyle(.white)
+            .cellStyle()
+        } else {
+            // Fallback on earlier versions
         }
-        .foregroundStyle(.white)
-        .cellStyle()
     }
 }
 
